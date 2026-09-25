@@ -8,6 +8,7 @@ export interface TableProps<T> {
     id: string;
     columns: TableColumn<T>[];
     data: T[];
+    columnWidths?: (string | number)[];
     hover?: boolean;
     primary?: boolean;
     striped?: boolean;
