@@ -14,6 +14,7 @@ export interface TableProps<T> {
     columns: TableColumn<T>[]
     data: T[]
 
+    columnWidths?: (string | number)[]
     hover?: boolean
     primary?: boolean
     striped?: boolean
@@ -24,6 +25,7 @@ export const Table = <T extends Record<string, unknown>>(props: TableProps<T>) =
         id,
         columns,
         data,
+        columnWidths,
         hover = false,
         primary = true,
         striped = false
@@ -39,19 +41,31 @@ export const Table = <T extends Record<string, unknown>>(props: TableProps<T>) =
             obj
         )
 
+    const getColumnWidth = (index: number) => columnWidths?.[index] ?? `${100 / leafColumns.length}%`
+
     return (
-        <div className={[styles['card'], cardMode].join(' ')}>
-            <div className={styles['wrapper']}>
+        <div className={[styles.card, cardMode].join(' ')}>
+            <div className={styles.wrapper}>
                 <table
                     id={id}
                     data-testid={id}
                     className={[
                         styles.base,
                         mode,
-                        striped ? styles['striped'] : '',
-                        hover ? styles['hover'] : ''
+                        striped ? styles.striped : '',
+                        hover ? styles.hover : ''
                     ].join(' ')}
                 >
+                    <colgroup>
+                        {leafColumns.map((_, index) => (
+                            <col
+                                key={index}
+                                style={{
+                                    width: getColumnWidth(index)
+                                }}
+                            />
+                        ))}
+                    </colgroup>
                     <thead>
                         <tr>
                             {columns.map((column, index) => {
