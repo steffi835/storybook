@@ -205,3 +205,26 @@ export const GroupedColumns: Story = {
         ]
     }
 }
+
+export const Widths: Story = {
+    args: {
+        id: 'width-table',
+        primary: true,
+        columns: [
+            {
+                key: 'name',
+                label: 'Name',
+            },
+            {
+                key: 'email',
+                label: 'Email',
+            },
+            {
+                key: 'role',
+                label: 'Role',
+            },
+        ],
+        columnWidths: ['20%', '30%', '50%'],
+        data: sampleData,
+    },
+}
