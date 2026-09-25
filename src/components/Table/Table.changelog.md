@@ -9,3 +9,4 @@
 - **v1.2.1** - 14 Jun 2026 - Enhanced component to support nested data field rendering
 - **v1.2.2** - 5 Aug 2026 - Fix UI
 - **v1.2.3** - 11 Aug 2026 - Fix UI
+- **v1.3.0** - 25 Sep 2026 - Add **`columnWidths`** attribute
