@@ -131,3 +131,52 @@ body {
 .date {
     color: #999;
 }
+
+/* SORTING */
+
+.headerContent {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+}
+
+.sortButton {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0;
+    justify-content: center;
+    padding: 0;
+}
+
+.sortButton:hover .sortArrow {
+    color: #666;
+}
+
+.sortArrow {
+    color: #ccc;
+    font-size: 10px;
+    font-weight: 700;
+    height: 8px;
+    line-height: 8px;
+    transition: color 0.15s ease;
+}
+
+.sortActive {
+    color: #333;
+}
+
+.secondary .sortArrow {
+    color: #ffb3d1;
+}
+
+.secondary .sortButton:hover .sortArrow {
+    color: #ff3092;
+}
+
+.secondary .sortActive {
+    color: #ff3092;
+}
