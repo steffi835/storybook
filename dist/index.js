@@ -246,7 +246,7 @@ var o = {
 	sortActive: "_sortActive_1uvra_168"
 }, x = (e) => {
 	let { id: r, columns: i, data: a, columnWidths: o, hover: s = !1, primary: c = !0, sortDirection: l, sortKey: u, striped: d = !1, onSortChange: f } = e, p = c ? b.primary : b.secondary, m = c ? b["card-primary"] : b["card-secondary"], h = i.flatMap((e) => e.children ? e.children : [e]), g = (e, t) => t.split(".").reduce((e, t) => e?.[t], e), _ = (e) => o?.[e] ?? `${100 / h.length}%`, v = (e) => {
-		if (!(!e.key || e.sortable === !1 || !f)) {
+		if (!(!e.key || e.sortable !== !0 || !f)) {
 			if (u !== e.key || !l) {
 				f(e.key, "asc");
 				return;
@@ -258,13 +258,13 @@ var o = {
 			f(void 0, void 0);
 		}
 	}, y = (e) => {
-		if (!e.key || e.sortable === !1 || !f) return null;
+		if (!e.key || e.sortable !== !0 || !f) return null;
 		let r = u === e.key;
 		return /* @__PURE__ */ n("button", {
 			type: "button",
 			className: b.sortButton,
 			onClick: () => v(e),
-			"aria-label": `Sort by ${e.label} ${r && l === "asc" ? "descending" : "ascending"}`,
+			"aria-label": `Sort by ${e.label}`,
 			children: [/* @__PURE__ */ t("span", {
 				className: [b.sortArrow, r && l === "asc" ? b.sortActive : ""].join(" "),
 				children: "↑"
