@@ -1,10 +1,13 @@
 import styles from './table.module.css'
 
+export type SortDirection = 'asc' | 'desc'
+
 export interface TableColumn<T> {
     label: string
 
     children?: TableColumn<T>[]
     key?: string
+    sortable?: boolean
     render?: (row: T) => React.ReactNode
 }
 
@@ -17,7 +20,10 @@ export interface TableProps<T> {
     columnWidths?: (string | number)[]
     hover?: boolean
     primary?: boolean
+    sortDirection?: SortDirection
+    sortKey?: string
     striped?: boolean
+    onSortChange?: (key?: string, direction?: SortDirection) => void
 }
 
 export const Table = <T extends Record<string, unknown>>(props: TableProps<T>) => {
@@ -28,7 +34,10 @@ export const Table = <T extends Record<string, unknown>>(props: TableProps<T>) =
         columnWidths,
         hover = false,
         primary = true,
-        striped = false
+        sortDirection,
+        sortKey,
+        striped = false,
+        onSortChange
     } = props
 
     const mode = primary ? styles.primary : styles.secondary
@@ -42,6 +51,57 @@ export const Table = <T extends Record<string, unknown>>(props: TableProps<T>) =
         )
 
     const getColumnWidth = (index: number) => columnWidths?.[index] ?? `${100 / leafColumns.length}%`
+
+    const handleSort = (column: TableColumn<T>) => {
+        if (!column.key || column.sortable === false || !onSortChange) {
+            return
+        }
+
+        const isCurrentColumn = sortKey === column.key
+
+        // Different column → ASC
+        if (!isCurrentColumn || !sortDirection) {
+            onSortChange(column.key, 'asc')
+            return
+        }
+
+        // ASC → DESC
+        if (sortDirection === 'asc') {
+            onSortChange(column.key, 'desc')
+            return
+        }
+
+        // DESC → DEFAULT
+        onSortChange(undefined, undefined)
+    }
+
+    const renderSortButton = (column: TableColumn<T>) => {
+        if (!column.key || column.sortable === false || !onSortChange) {
+            return null
+        }
+
+        const isActive = sortKey === column.key
+
+        return (
+            <button
+                type="button"
+                className={styles.sortButton}
+                onClick={() => handleSort(column)}
+                aria-label={`Sort by ${column.label} ${
+                    isActive && sortDirection === 'asc'
+                        ? 'descending'
+                        : 'ascending'
+                }`}
+            >
+                <span className={[styles.sortArrow, isActive && sortDirection === 'asc' ? styles.sortActive : ''].join(' ')}>
+                    ↑
+                </span>
+                <span className={[styles.sortArrow, isActive && sortDirection === 'desc' ? styles.sortActive : ''].join(' ')}>
+                    ↓
+                </span>
+            </button>
+        )
+    }
 
     return (
         <div className={[styles.card, cardMode].join(' ')}>
@@ -85,7 +145,10 @@ export const Table = <T extends Record<string, unknown>>(props: TableProps<T>) =
                                         key={index}
                                         rowSpan={2}
                                     >
-                                        {column.label}
+                                        <div className={styles.headerContent}>
+                                            <span>{column.label}</span>
+                                            {renderSortButton(column)}
+                                        </div>
                                     </th>
                                 )
                             })}
@@ -95,7 +158,10 @@ export const Table = <T extends Record<string, unknown>>(props: TableProps<T>) =
                                 column.children
                                     ? column.children.map((child, childIndex) => (
                                         <th key={`${column.label}-${childIndex}`}>
-                                            {child.label}
+                                            <div className={styles.headerContent}>
+                                                <span>{child.label}</span>
+                                                {renderSortButton(child)}
+                                            </div>
                                         </th>
                                     ))
                                     : []
