@@ -53,13 +53,13 @@ export const Table = <T extends Record<string, unknown>>(props: TableProps<T>) =
     const getColumnWidth = (index: number) => columnWidths?.[index] ?? `${100 / leafColumns.length}%`
 
     const handleSort = (column: TableColumn<T>) => {
-        if (!column.key || column.sortable === false || !onSortChange) {
+        if (!column.key || column.sortable !== true || !onSortChange) {
             return
         }
 
         const isCurrentColumn = sortKey === column.key
 
-        // Different column → ASC
+        // Default → ASC
         if (!isCurrentColumn || !sortDirection) {
             onSortChange(column.key, 'asc')
             return
@@ -71,12 +71,12 @@ export const Table = <T extends Record<string, unknown>>(props: TableProps<T>) =
             return
         }
 
-        // DESC → DEFAULT
+        // DESC → Default
         onSortChange(undefined, undefined)
     }
 
     const renderSortButton = (column: TableColumn<T>) => {
-        if (!column.key || column.sortable === false || !onSortChange) {
+        if (!column.key || column.sortable !== true || !onSortChange) {
             return null
         }
 
@@ -87,11 +87,7 @@ export const Table = <T extends Record<string, unknown>>(props: TableProps<T>) =
                 type="button"
                 className={styles.sortButton}
                 onClick={() => handleSort(column)}
-                aria-label={`Sort by ${column.label} ${
-                    isActive && sortDirection === 'asc'
-                        ? 'descending'
-                        : 'ascending'
-                }`}
+                aria-label={`Sort by ${column.label}`}
             >
                 <span className={[styles.sortArrow, isActive && sortDirection === 'asc' ? styles.sortActive : ''].join(' ')}>
                     ↑
