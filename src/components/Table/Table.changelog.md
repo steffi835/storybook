@@ -11,3 +11,4 @@
 - **v1.2.3** - 11 Aug 2026 - Fix UI
 - **v1.3.0** - 25 Sep 2026 - Add **`columnWidths`** attribute
 - **v1.4.0** - 27 Sep 2026 - Add **`sortDirection`**, **`sortKey`** and **`onSortChange`** attribute
+- **v1.4.1** - 27 Sep 2026 - Refactor component

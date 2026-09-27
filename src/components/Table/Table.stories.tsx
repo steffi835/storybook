@@ -327,12 +327,11 @@ export const Sortable: Story = {
             {
                 key: 'role',
                 label: 'Role',
-                sortable: true,
+                sortable: false,
             },
             {
                 key: 'age',
                 label: 'Age',
-                sortable: true,
             }
         ],
         data: sortableData
