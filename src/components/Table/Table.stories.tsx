@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Table } from './Table'
+import { Table, type SortDirection } from './Table'
 import changelog from './Table.changelog.md?raw'
 import pkg from '../../../package.json'
 import { Button } from '../Button/Button'
+import { useMemo, useState } from 'react'
 
 const sampleData = [
     {
@@ -25,6 +26,45 @@ const sampleData = [
         role: 'Viewer',
         header1: 'Test1',
         header2: 'Test2'
+    },
+]
+
+const sortableData = [
+    {
+        name: 'John Doe',
+        email: 'john@example.com',
+        role: 'Admin',
+        age: 35,
+    },
+    {
+        name: 'Jane Smith',
+        email: 'jane@example.com',
+        role: 'Editor',
+        age: 28,
+    },
+    {
+        name: 'Michael Lee',
+        email: 'michael@example.com',
+        role: 'Viewer',
+        age: 42,
+    },
+    {
+        name: 'Sarah Wilson',
+        email: 'sarah@example.com',
+        role: 'Admin',
+        age: 31,
+    },
+    {
+        name: 'David Brown',
+        email: 'david@example.com',
+        role: 'Viewer',
+        age: 25,
+    },
+    {
+        name: 'Emily Davis',
+        email: 'emily@example.com',
+        role: 'Editor',
+        age: 39,
     },
 ]
 
@@ -228,3 +268,74 @@ export const Widths: Story = {
         data: sampleData,
     },
 }
+
+export const Sortable: Story = {
+    render: (args) => {
+        const [sortKey, setSortKey] = useState<string>()
+        const [sortDirection, setSortDirection] =
+            useState<SortDirection>()
+
+        const sortedData = useMemo(() => {
+            // Default state — return original data
+            if (!sortKey || !sortDirection) {
+                return sortableData
+            }
+
+            return [...sortableData].sort((a, b) => {
+                const aValue = a[sortKey as keyof typeof a]
+                const bValue = b[sortKey as keyof typeof b]
+
+                if (aValue === bValue) {
+                    return 0
+                }
+
+                const result = aValue < bValue ? -1 : 1
+
+                return sortDirection === 'asc' ? result : -result
+            })
+        }, [sortKey, sortDirection])
+
+        const handleSortChange = (key?: string, direction?: SortDirection) => {
+            setSortKey(key)
+            setSortDirection(direction)
+        }
+
+        return (
+            <Table
+                {...args}
+                data={sortedData}
+                sortDirection={sortDirection}
+                sortKey={sortKey}
+                onSortChange={handleSortChange}
+            />
+        )
+    },
+    args: {
+        id: 'sortable-table',
+        primary: true,
+        columns: [
+            {
+                key: 'name',
+                label: 'Name',
+                sortable: true,
+            },
+            {
+                key: 'email',
+                label: 'Email',
+                sortable: true,
+            },
+            {
+                key: 'role',
+                label: 'Role',
+                sortable: true,
+            },
+            {
+                key: 'age',
+                label: 'Age',
+                sortable: true,
+            }
+        ],
+        data: sortableData
+    },
+}
+
