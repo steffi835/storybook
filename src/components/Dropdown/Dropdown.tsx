@@ -12,6 +12,7 @@ export interface DropdownProps {
     options: DropdownOption[]
     onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void
 
+    defaultOption?: boolean
     disabled?: boolean
     error?: string
     label?: string
@@ -27,6 +28,7 @@ export const Dropdown = (props: DropdownProps) => {
         options,
         primary = true,
         onChange,
+        defaultOption = false,
         disabled = false,
         error,
         label,
@@ -36,6 +38,10 @@ export const Dropdown = (props: DropdownProps) => {
     } = props
     const [open, setOpen] = useState(false)
     const ref = useRef<HTMLDivElement>(null)
+
+    const dropdownOptions = defaultOption
+        ? [{ label: placeholder, value: '' }, ...options]
+        : options
 
     const selected = options.find(o => o.value === value)
 
@@ -53,7 +59,7 @@ export const Dropdown = (props: DropdownProps) => {
     }, [])
 
     useEffect(() => {
-        if (options.length === 1 && mandatory) {
+        if (!defaultOption && options.length === 1 && mandatory) {
             const onlyOption = options[0]
 
             if (value !== onlyOption.value) {
@@ -67,7 +73,7 @@ export const Dropdown = (props: DropdownProps) => {
                 onChange(event)
             }
         }
-    }, [id, mandatory, options, value, onChange])
+    }, [id, mandatory, options, value, onChange, defaultOption])
 
     return (
         <div
@@ -92,7 +98,7 @@ export const Dropdown = (props: DropdownProps) => {
             </button>
             {open && (
                 <ul className={styles.menu}>
-                    {options.map(option => (
+                    {dropdownOptions.map(option => (
                         <li
                             key={option.value}
                             className={`${styles.item} ${option.value === value ? styles.active : ''}`}
