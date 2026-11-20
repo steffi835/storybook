@@ -96,3 +96,13 @@ export const Error: Story = {
         error: 'This is an error message'
     },
 }
+
+export const DefaultOption: Story = {
+    render: (args) => <StatefulDropdown {...args} />,
+    args: {
+        id: 'label',
+        options: sampleOptions,
+        label: 'Label',
+        defaultOption: true
+    },
+}
