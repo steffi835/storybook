@@ -80,36 +80,40 @@ var o = {
 	active: "_active_1ip8r_116",
 	secondary: "_secondary_1ip8r_122"
 }, p = (e) => {
-	let { id: o, options: s, primary: c = !0, onChange: l, disabled: u = !1, error: d, label: p, mandatory: m = !1, placeholder: h = "Select", value: g } = e, [_, v] = a(!1), y = i(null), b = s.find((e) => e.value === g), x = c ? f.primary : f.secondary;
+	let { id: o, options: s, primary: c = !0, onChange: l, defaultOption: u = !1, disabled: d = !1, error: p, label: m, mandatory: h = !1, placeholder: g = "Select", value: _ } = e, [v, y] = a(!1), b = i(null), x = u ? [{
+		label: g,
+		value: ""
+	}, ...s] : s, S = s.find((e) => e.value === _), C = c ? f.primary : f.secondary;
 	return r(() => {
 		let e = (e) => {
-			y.current && !y.current.contains(e.target) && v(!1);
+			b.current && !b.current.contains(e.target) && y(!1);
 		};
 		return document.addEventListener("mousedown", e), () => document.removeEventListener("mousedown", e);
 	}, []), r(() => {
-		if (s.length === 1 && m) {
+		if (!u && s.length === 1 && h) {
 			let e = s[0];
-			g !== e.value && l({ target: {
+			_ !== e.value && l({ target: {
 				name: o,
 				value: e.value
 			} });
 		}
 	}, [
 		o,
-		m,
+		h,
 		s,
-		g,
-		l
+		_,
+		l,
+		u
 	]), /* @__PURE__ */ n("div", {
 		id: o,
 		"data-testid": o,
-		className: `${f.base} ${x} ${d ? f.errorState : ""}`,
-		ref: y,
+		className: `${f.base} ${C} ${p ? f.errorState : ""}`,
+		ref: b,
 		children: [
-			p && /* @__PURE__ */ n("label", {
+			m && /* @__PURE__ */ n("label", {
 				htmlFor: o,
 				className: f.label,
-				children: [p, m && /* @__PURE__ */ t("span", {
+				children: [m, h && /* @__PURE__ */ t("span", {
 					className: f.mandatory,
 					children: " *"
 				})]
@@ -117,28 +121,28 @@ var o = {
 			/* @__PURE__ */ t("button", {
 				type: "button",
 				className: f.trigger,
-				disabled: u,
-				onClick: () => v((e) => !e),
-				children: b?.label || h
+				disabled: d,
+				onClick: () => y((e) => !e),
+				children: S?.label || g
 			}),
-			_ && /* @__PURE__ */ t("ul", {
+			v && /* @__PURE__ */ t("ul", {
 				className: f.menu,
-				children: s.map((e) => /* @__PURE__ */ t("li", {
-					className: `${f.item} ${e.value === g ? f.active : ""}`,
+				children: x.map((e) => /* @__PURE__ */ t("li", {
+					className: `${f.item} ${e.value === _ ? f.active : ""}`,
 					onClick: () => {
 						l({ target: {
 							name: o,
 							value: e.value
-						} }), v(!1);
+						} }), y(!1);
 					},
 					children: e.label
 				}, e.value))
 			}),
-			d && /* @__PURE__ */ t("div", {
+			p && /* @__PURE__ */ t("div", {
 				className: f.errorMessage,
 				role: "alert",
 				"aria-live": "polite",
-				children: d
+				children: p
 			})
 		]
 	});
