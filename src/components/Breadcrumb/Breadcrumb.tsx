@@ -1,3 +1,4 @@
+import { Icon } from '../Icon/Icon'
 import styles from './breadcrumb.module.css'
 
 export interface BreadcrumbProps {
@@ -29,7 +30,7 @@ export const Breadcrumb = (props: BreadcrumbProps) => {
                         >
                             {index > 0 && (
                                 <span className={styles.separator}>
-                                    &gt;
+                                    <Icon name={'chevron-right'} />
                                 </span>
                             )}
 
